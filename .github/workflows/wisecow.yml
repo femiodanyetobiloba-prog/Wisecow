@@ -14,6 +14,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Run Python unit tests
+        run: python3 -B -m unittest discover -s tests -v
+
       - name: Build the image
         run: |
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA"
