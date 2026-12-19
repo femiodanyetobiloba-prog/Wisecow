@@ -34,3 +34,6 @@ jobs:
         run: |
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker push "$IMAGE"
+      - name: Deploy and test Wisecow on Kubernetes
+        if: github.ref == 'refs/heads/main'
+        run: bash checks/deploy-ci.sh
